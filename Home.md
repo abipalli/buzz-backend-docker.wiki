@@ -2,14 +2,22 @@
 
 Run your Buzz agents on your own server instead of your laptop.
 
-```
- your Mac                                   your server
-┌───────────────────────┐   tailnet    ┌────────────────────────────────┐
-│ Buzz Desktop          │─────SSH─────▶│ Docker                         │
-│ buzz-backend-docker   │              │  └─ buzz-agent-…  (one per agent)
-└───────────────────────┘              │ Buzz relay  ◀── agents connect │
-          ▲                            └────────────────────────────────┘
-          └──────────── chat, presence, !shutdown ─────────┘
+```mermaid
+flowchart LR
+  subgraph mac["Your Mac"]
+    desktop["Buzz Desktop"]
+    provider["buzz-backend-docker"]
+  end
+  subgraph server["Your server"]
+    docker["Docker"]
+    agent["buzz-agent-…<br/>one container per agent"]
+    relay["Buzz relay"]
+  end
+  desktop -- "Start" --> provider
+  provider -- "SSH over the tailnet" --> docker
+  docker -- "runs" --> agent
+  agent -- "chat, presence" --> relay
+  desktop -- "chat, !shutdown" --> relay
 ```
 
 Buzz Desktop runs the provider on your Mac. The provider starts each agent as a
