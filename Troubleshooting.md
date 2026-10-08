@@ -17,6 +17,7 @@ docker -H ssh://agents logs buzz-agent-<id>
 | No **docker** backend in Buzz Desktop | Desktop can't see the provider | Run `buzz-backend-docker setup`, then quit and reopen Buzz Desktop |
 | `could not run docker` | No Docker CLI on the Mac | Install Docker Desktop, or just the CLI: `brew install docker` |
 | `Permission denied (publickey)` or a hang at Start | SSH needs a passphrase or a key Desktop can't use | Use Tailscale SSH, or `UseKeychain yes` + `ssh-add --apple-use-keychain` ([SSH profiles](Appendix-SSH-profiles#variations)) |
+| Start hangs or fails at login, but `ssh agents` works in a terminal after typing a password | The server requires key **and** password (`AuthenticationMethods publickey,password`) | Allow key-only logins from the tailnet, or sign in once and reuse the connection ([how](Appendix-SSH-profiles#when-the-server-also-asks-for-a-password)) |
 | `Could not resolve hostname agents` | Profile missing or misspelled | Check `Host agents` in `~/.ssh/config`; `ssh agents true` must work |
 | `permission denied … docker.sock` | Server user isn't in the `docker` group | `sudo usermod -aG docker you`, then log in again |
 | Agent log: `invalid peer certificate: UnknownIssuer` | Relay certificate from a private CA the agent doesn't trust | Set **CA volume** / **CA file in volume** ([details](Exposing-the-relay#option-b-traefik-on-your-own-domain)) |

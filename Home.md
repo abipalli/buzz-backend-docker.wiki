@@ -30,7 +30,7 @@ only to the relay.
 2. **[Exposing the relay](Exposing-the-relay)** — Tailscale Serve (recommended) or Traefik.
 3. **[Troubleshooting](Troubleshooting)** — symptoms and fixes.
 
-Appendix: **[SSH profiles](Appendix-SSH-profiles)** — keys, ports, jump hosts, several servers.
+Appendix: **[SSH profiles](Appendix-SSH-profiles)** — keys, ports, jump hosts, several servers, servers that also require a password.
 
 The [README](https://github.com/abipalli/buzz-backend-docker#readme) lists every
 setting.

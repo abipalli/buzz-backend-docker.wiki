@@ -110,6 +110,58 @@ Host agents-*
   ControlPersist 10m
 ```
 
+## When the server also asks for a password
+
+With `AuthenticationMethods publickey,password` in `sshd_config`, every login
+needs a key **and** a password. Buzz Desktop can't type a password, so Starts
+hang or fail at login. Two ways out:
+
+**Recommended: key only from the tailnet.** Tailscale already authenticates
+your devices, so require the password only from everywhere else. Add this at
+the **end** of `/etc/ssh/sshd_config` on the server (`Match` blocks must come
+after all global settings):
+
+```sh
+sudo tee -a /etc/ssh/sshd_config <<'CONF'
+
+Match User you Address 100.64.0.0/10,fd7a:115c:a1e0::/48
+    AuthenticationMethods publickey
+CONF
+sudo sshd -t && sudo systemctl reload ssh
+```
+
+Check which rule applies, without logging in:
+
+```sh
+sudo sshd -T -C user=you,addr=100.64.0.5,host=mac | grep -i authenticationmethods    # publickey
+sudo sshd -T -C user=you,addr=203.0.113.9,host=x  | grep -i authenticationmethods    # publickey,password
+```
+
+Then `ssh agents true` from the Mac must succeed without a prompt.
+
+**Alternative: keep both factors, sign in once.** With the connection-reuse
+lines in your profile, authenticate in a terminal and Buzz Desktop reuses that
+connection:
+
+```sshconfig
+Host agents
+  # …
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ControlPersist 12h
+```
+
+```sh
+ssh agents true          # type the password once
+ssh -O check agents      # is the shared connection still open?
+```
+
+Starts work until the connection expires or the Mac restarts; then run
+`ssh agents true` again.
+
+Either way: being in the server's `docker` group is effectively root on that
+server, so keep the key for this account on trusted devices only.
+
 ## Checking a profile
 
 ```sh
