@@ -27,4 +27,7 @@ docker -H ssh://agents logs buzz-agent-<id>
 | `a container named buzz-agent-… exists but was not created by this provider` | Something else took the name | Remove that container yourself if it's safe; the provider never deletes containers it didn't create |
 | `the agent exited during startup` | The harness stopped right away | Read the logs (command above); the container is kept until the next Start |
 | Settings change doesn't apply | A running agent is never restarted by Start | Stop the agent, then Start it again |
+| Desktop still shows **Shutdown** after the agent stopped | By design in protocol v1: a remote agent stays "deployed"; only the presence dot shows whether it runs | Trust the presence dot. To start it again, open a channel it's in → members sidebar → **Spawn or respawn all** |
+| Agent reacts (👀 💬) but never replies | The model answered in text instead of running `buzz messages send`; text alone is never posted | Use provider v0.2.3+ (its default image includes the agent guide that teaches replying), and a model that handles tools well |
+| ``llm model not found`` / ``Invalid model name`` in the agent log | The model isn't served by your OpenAI-compatible endpoint | Add it to the endpoint (e.g. LiteLLM's model list), or pick one it serves |
 | Agent gone after a server reboot | Restart policy is `no` by design | Press Start again |
