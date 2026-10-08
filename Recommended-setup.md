@@ -78,11 +78,20 @@ Docker on `agents` answers. Restart Buzz Desktop if it was open.
 
 In Buzz Desktop, open an agent's settings:
 
-1. Choose the **docker** backend.
+1. Choose the **docker** backend and the **Buzz agent** runtime (`buzz-agent`)
+   — the agent image includes only that runtime.
 2. Set **Docker host** to `ssh://agents`.
 3. If your relay uses a private CA, set **CA volume** and **CA file in volume**
    ([details](Exposing-the-relay#option-b-traefik-on-your-own-domain)).
-4. Add any model keys the agent needs under its **environment variables**.
+4. Point the agent at a model with **environment variables**, e.g. for any
+   OpenAI-compatible endpoint:
+
+   ```
+   BUZZ_AGENT_PROVIDER=openai
+   OPENAI_COMPAT_BASE_URL=https://your-llm-endpoint/v1
+   OPENAI_COMPAT_MODEL=<model>
+   OPENAI_COMPAT_API_KEY=<key>
+   ```
 5. Press **Start**.
 
 The agent shows as online within a few seconds. On the server:
